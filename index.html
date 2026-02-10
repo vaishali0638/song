@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>song generator</title>
+    <link rel="stylesheet" href="style.css" >
+</head>
+<body>
+    <div class="container">
+        <h1>mood to song generator🎵</h1>
+        <h2>“Music is the universal language of mankind.”</h2>
+    </div>
+    <p>lets choose the mood you are in...</p>
+
+    <div class="mood">
+    <button class="mood-1">happy😊 </button>
+    <button class="mood-2">sad 🥺</button>
+    <button class="mood-3">angry😠 </button>
+    <button class="mood-4">relaxed😌 </button>
+    </div>
+
+    <div class="result">
+       <span id="output">your vibe will appear here </span>
+    </div>
+
+
+    <button class="play-btn" id="play">
+        Play Music ▶
+    </button>
+    
+    <button class="bro-btn" id="bro">
+    Dedicate a Song to My Brother ❤️
+</button>
+
+
+
+<script>
+let output = document.getElementById("output");
+
+let happyBtn = document.querySelector(".mood-1");
+let sadBtn = document.querySelector(".mood-2");
+let angryBtn = document.querySelector(".mood-3");
+let relaxedBtn = document.querySelector(".mood-4");
+
+let playBtn = document.getElementById("play");
+
+let currentMood = "";
+
+let broBtn = document.getElementById("bro");
+
+happyBtn.addEventListener("click", function() {
+    output.innerHTML = "You are feeling Happy 😊";
+    currentMood = "happy";
+});
+
+
+sadBtn.addEventListener("click", function() {
+    output.innerHTML = "You are feeling Sad 🥺";
+    currentMood = "sad";
+});
+
+angryBtn.addEventListener("click",function(){
+    output.innerHTML= "you are angry😠";
+    currentMood = "angry";
+});
+
+relaxedBtn.addEventListener("click",function(){
+    output.innerHTML= "you are relaxed";
+    currentMood = "relaxed";
+});
+
+playBtn.addEventListener("click", function() {
+
+    let link = "";
+
+    if (currentMood == "happy") {
+        link = "https://www.youtube.com/results?search_query=tamil+kuthu+songs";
+    }
+    else if (currentMood == "sad") {
+        link = "https://www.youtube.com/results?search_query=tamil+sad+songs";
+    }
+    else if (currentMood == "angry") {
+        link = "https://www.youtube.com/results?search_query=tamil+angry+songs";
+    }
+    else if (currentMood == "relaxed") {
+        link = "https://www.youtube.com/results?search_query=tamil+relaxing+songs";
+    }
+    else {
+        alert("Please select a mood first!");
+        return;
+    }
+
+    window.open(link);
+});
+
+broBtn.addEventListener("click", function() {
+
+    output.innerHTML = "This song is lovingly dedicated to my brother ❤️";
+
+    let brotherSong = "https://www.youtube.com/watch?v=QrLrsWwUp04";
+
+    window.open(brotherSong);
+
+});
+
+</script>
+</body>
+</html>
